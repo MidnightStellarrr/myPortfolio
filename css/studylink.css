@@ -1,0 +1,146 @@
+:root {
+    --bg: #000;
+    --neon: #00ff55;
+    --neon-soft: #6bffa3;
+    
+}
+
+main {
+    max-width: var(--page-max);
+    margin-inline: auto;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+.project {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--neon);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+/* ---------- Header ---------- */
+.project-hero { padding: 40px 0 56px; }
+
+.project-hero__title {
+  margin: 0 0 28px;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 9vw, 110px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--neon-soft);
+  text-shadow:
+    0 0 6px rgba(0, 255, 85, 0.9),
+    0 0 18px rgba(0, 255, 85, 0.6),
+    0 0 42px rgba(0, 255, 85, 0.35);
+}
+
+.project-hero__summary {
+  max-width: 440px;
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 44px;
+  padding: 8px 20px;
+  border: 1px solid #0b7a2c;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b6b2a;
+}
+
+/* text links with an icon, no filled button */
+.project-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 70px;
+}
+
+.project-hero__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-decoration: none;
+}
+
+.project-hero__links a:hover { text-shadow: 0 0 10px var(--neon); }
+.project-hero__links a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.project-hero__links .arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.divider {
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);   /* breaks out of the centered main */
+  border: 0;
+  border-top: 1px solid #0a3a18;
+}
+
+/* ---------- Problem (heading above text) ---------- */
+.block--stacked {
+  grid-template-columns: 1fr;
+  row-gap: 20px;
+}
+
+.block--stacked .block__title {
+    font-family: "Orbitron", "Segoe UI", sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.block--stacked .block__body {
+  max-width: 900px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- Screens (video with gradient) ---------- */
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: #fff;                
+}
+
+.screen__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* green gradient: solid on the left, fading to clear on the right */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;            /* clicks pass through to the video */
+  background: linear-gradient(
+    90deg,
+    #0b5a1c 0%,
+    rgba(11, 90, 28, 0.85) 10%,
+    rgba(34, 160, 60, 0.45) 30%,
+    rgba(34, 160, 60, 0) 55%
+  );
+}
