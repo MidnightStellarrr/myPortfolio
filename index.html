@@ -12,6 +12,7 @@
     
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 <body id="top">
     <!-- components/navbar.html is injected here by js/main.js -->
@@ -27,6 +28,8 @@
             <p class="hero__sub">BSIT student building and deploying full stack web apps end to end — REST APIs, databases, and the interfaces users actually use.</p>
         </div>
         </section>
+
+        <hr class="divider">
 
         <section class="about" id="about" aria-labelledby="about-title">
             <h2 class="about__title" id="about-title">//ABOUT ME</h2>
@@ -96,7 +99,54 @@
                 <li style="--x:32%; --y:90%; --dx:14px;  --dy:-14px; --dur:7s;  --delay:-6s">PostgreSQL</li>
             </ul>
         </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="contact__title" id="contact-title">//CONTACT ME</h2>
+
+            <div class="contact__grid">
+                <div class="contact__info">
+                <a href="mailto:hannahgranada458@gmail.com">hannahgranada458@gmail.com</a>
+                <a href="tel:+639622365514">09622365514</a>
+
+                <div class="contact__social">
+                    <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+
+                <form class="contact__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <fieldset class="field-group">
+                        <legend>Name (required)</legend>
+                        <div class="field-row">
+                        <div class="field">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first_name" required>
+                        </div>
+                        <div class="field">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last_name" required>
+                        </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="email">Email (required)</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message (required)</label>
+                        <textarea id="message" name="message" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="contact__submit">Send</button>
+                </form>
+            </div>
+        </section>
     </main>
+    <div data-include="footer"></div>
 
     <script src="js/index.js"></script>
 </body>

@@ -1,15 +1,17 @@
-// Loads components/navbar.html into <div data-include="navbar">.
-// The placeholder is replaced (not wrapped) so the <header> sits directly
-// inside <body> — position: sticky only works across the whole page that way.
-async function loadNavbar() {
-    const slot = document.querySelector('[data-include="navbar"]');
-    if (!slot) return;
-    try {
-        const res = await fetch("components/navbar.html");
+// Loads components/<name>.html into every <div data-include="<name>">.
+// The placeholder is replaced (not wrapped) so sticky and full-width
+// layouts keep working.
+async function loadIncludes() {
+    const slots = document.querySelectorAll("[data-include]");
+    await Promise.all([...slots].map(async (slot) => {
+        const name = slot.dataset.include;
+        try {
+        const res = await fetch(`components/${name}.html`);
         if (!res.ok) throw new Error(res.status);
         slot.outerHTML = await res.text();
-    } catch (err) {
-        console.error("Could not load navbar. Open the site through a local server (not file://).", err);
-    }
+        } catch (err) {
+        console.error(`Could not load components/${name}.html. Use a local server (not file://).`, err);
+        }
+    }));
 }
-loadNavbar();
+loadIncludes();
