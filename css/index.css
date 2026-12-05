@@ -68,3 +68,206 @@ body {
     .hero__title span:last-child,
   .hero__sub { margin-left: calc(var(--size) * 0.8); }
 }
+
+/* ---------- About ---------- */
+.about {
+    display: grid;
+    grid-template-columns: minmax(10rem, 27%) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+    padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.about__title {
+    margin: 0;
+    font-family: "Orbitron", "Segoe UI", sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: var(--neon);
+}
+
+.about__body {
+    max-width: 34rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.about__body p { margin: 0 0 1.4em; }
+.about__body p:last-child { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+    .about { grid-template-columns: 1fr; row-gap: 1rem; }
+}
+
+/* ---------- Projects ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 700px);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* title + fading echoes */
+.projects__title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects__title {
+  margin: 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 65px;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--neon);
+}
+
+.projects__echo { user-select: none; }
+.projects__echo--1 { opacity: 0.42; }
+.projects__echo--2 { opacity: 0.26; }
+.projects__echo--3 { opacity: 0.1; }
+
+.projects__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;                 /* space between bars */
+}
+
+.projects__list li {
+  width: var(--w, 100%);
+  margin-left: auto;         /* bars line up on the right edge */
+}
+
+.projects__list a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 85px;              /* bar height */
+  padding-inline: 24px;
+  border-radius: 6px;
+  background: var(--neon);
+  color: #000;
+  text-decoration: none;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 30px;           /* project name */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.projects__list a .arrow {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.projects__list a:hover {
+  transform: translateX(-6px);
+  background: var(--neon-soft);
+}
+
+.projects__list a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__list a { transition: none; }
+  .projects__list a:hover { transform: none; }
+}
+
+@media (max-width: 720px) {
+  .projects { grid-template-columns: 1fr; row-gap: 1.75rem; }
+}
+
+/* ---------- Tech stack ---------- */
+.tech {
+  position: relative;
+  min-height: 460px;
+  padding: 60px clamp(20px, 4vw, 56px);
+  overflow: hidden;
+}
+
+/* title sits in the middle of the floating pills */
+.tech__title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* ...rest unchanged... */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 90px;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.tech__title span:first-child { color: var(--neon); }
+.tech__title span:last-child  { color: #0c8a35; margin-left: 1.1em; }
+
+/* pills */
+.tech__cloud {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 60px clamp(20px, 4vw, 56px);   /* area the pills float in */
+}
+
+.tech__cloud li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding: 8px 30px;
+  border: 1px solid #0b7a2c;
+  border-radius: 999px;
+  font-size: 15px;
+  color: rgba(0, 255, 85, 0.6);
+  white-space: nowrap;
+  animation: drift var(--dur) ease-in-out var(--delay) infinite alternate;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tech__cloud li:hover {
+  color: var(--neon);
+  border-color: var(--neon);
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(var(--dx), var(--dy)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech__cloud li { animation: none; }
+}
+
+/* small screens: pills wrap under the title instead of floating */
+@media (max-width: 720px) {
+  .tech { min-height: 0; }
+  .tech__title { position: static; margin-bottom: 28px; font-size: 40px; }
+  .tech__cloud {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tech__cloud li { position: static; }
+}

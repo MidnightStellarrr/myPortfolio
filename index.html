@@ -8,7 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/navbar.css">
 </head>
@@ -27,7 +28,74 @@
         </div>
         </section>
 
+        <section class="about" id="about" aria-labelledby="about-title">
+            <h2 class="about__title" id="about-title">//ABOUT ME</h2>
+            <div class="about__body">
+                <p>I'm a 3rd-year BSIT student and full stack developer who builds web apps end to end — from database schema and REST APIs to the interface users interact with. I'm most comfortable on the backend: designing data models, building APIs, and handling auth and error cases properly.</p>
+                <p>On the frontend, I care about clean, usable interfaces and making sure the API actually serves what the UI needs.</p>
+            </div>
+        </section>
+
         <!-- Add sections with id="about", "projects", etc. so the nav links scroll to them -->
+        <section class="projects" id="projects" aria-labelledby="projects-title">
+            <div class="projects__title-wrap">
+                <h2 class="projects__title" id="projects-title">//PROJECTS</h2>
+                <span class="projects__title projects__echo projects__echo--1" aria-hidden="true">//PROJECTS</span>
+                <span class="projects__title projects__echo projects__echo--2" aria-hidden="true">//PROJECTS</span>
+                <span class="projects__title projects__echo projects__echo--3" aria-hidden="true">//PROJECTS</span>
+            </div>
+
+            <ul class="projects__list">
+                <li style="--w: 73%">
+                    <a href="#" target="_blank" rel="noopener">Studylink
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                    </a>
+                </li>
+                <li style="--w: 87%">
+                    <a href="#" target="_blank" rel="noopener">Pharmacare
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                    </a>
+                </li>
+                <li style="--w: 48%">
+                    <a href="#" target="_blank" rel="noopener">Arc.
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                    </a>
+                </li>
+                <li style="--w: 68%">
+                    <a href="#" target="_blank" rel="noopener">Mercare
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                    </a>
+                </li>
+                <li style="--w: 100%">
+                    <a href="#" target="_blank" rel="noopener">Smashlab
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="tech" id="skills" aria-labelledby="tech-title">
+            <h2 class="tech__title" id="tech-title">
+                <span>//TECH</span>
+                <span>STACK</span>
+            </h2>
+
+            <ul class="tech__cloud">
+                <li style="--x:3%;  --y:7%; --dx:14px;  --dy:-16px; --dur:7s;  --delay:-2s">Python</li>
+                <li style="--x:23%; --y:13%;  --dx:-12px; --dy:14px;  --dur:8s;  --delay:-5s">Django</li>
+                <li style="--x:41%; --y:5%; --dx:16px;  --dy:12px;  --dur:6s;  --delay:-1s">Java</li>
+                <li style="--x:64%; --y:4%; --dx:-14px; --dy:-12px; --dur:9s;  --delay:-4s">PHP</li>
+                <li style="--x:75%; --y:20%; --dx:12px;  --dy:16px;  --dur:7s;  --delay:-6s">Git/GitHub</li>
+                <li style="--x:15%; --y:39%; --dx:-16px; --dy:-10px; --dur:8s;  --delay:-3s">HTML</li>
+                <li style="--x:65%; --y:33%; --dx:14px;  --dy:14px;  --dur:6s;  --delay:-2s">Bootstrap</li>
+                <li style="--x:90%; --y:38%; --dx:-12px; --dy:12px;  --dur:9s;  --delay:-7s">CSS</li>
+                <li style="--x:2%;  --y:56%; --dx:16px;  --dy:-14px; --dur:7s;  --delay:-4s">Node.js</li>
+                <li style="--x:20%; --y:67%; --dx:-14px; --dy:16px;  --dur:8s;  --delay:-1s">Laravel</li>
+                <li style="--x:73%; --y:70%; --dx:12px;  --dy:-16px; --dur:6s;  --delay:-5s">JavaScript</li>
+                <li style="--x:53%; --y:100%; --dx:-16px; --dy:-12px; --dur:9s;  --delay:-3s">MySQL</li>
+                <li style="--x:32%; --y:90%; --dx:14px;  --dy:-14px; --dur:7s;  --delay:-6s">PostgreSQL</li>
+            </ul>
+        </section>
     </main>
 
     <script src="js/index.js"></script>
