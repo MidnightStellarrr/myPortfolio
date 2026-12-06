@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MerCare — BuildByHannah</title>
+
+    <link rel="icon" type="image/png" href="/img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/project.css">
+</head>
+</head>
+<body>
+
+    <div data-include="navbar"></div>
+
+    <main class="project">
+
+        <!-- Header -->
+        <header class="project-hero">
+            <h1 class="project-hero__title">//MERCARE</h1>
+            <p class="project-hero__summary">
+                A medicine marketplace that connects customers with nearby verified
+                pharmacies for search, ordering, pickup and delivery.
+            </p>
+            <p class="badge">Web project</p>
+
+            <div class="project-hero__links">
+                <a href="#" target="_blank" rel="noopener">Live Website
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener">GitHub <i class="bi bi-github"></i></a>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <!-- Problem -->
+        <section class="block block--stacked" aria-labelledby="problem-title">
+            <h2 class="block__title" id="problem-title">//THE PROBLEM</h2>
+            <div class="block__body">
+                <p>Finding a specific medicine often means calling or visiting pharmacy after pharmacy, with no easy way to know who has it in stock or who can deliver.</p>
+                <p>MerCare brings customers, pharmacies and administrators onto one platform. Customers search and order, pharmacies manage stock and fulfillment, and admins verify every pharmacy before it goes live.</p>
+            </div>
+        </section>
+
+        <!-- Screens -->
+        <section class="block block--stacked" aria-labelledby="screens-title">
+            <h2 class="block__title" id="screens-title">//SCREENS</h2>
+
+            <div class="screen">
+                <video
+                    class="screen__video"
+                    src="videos/mercare-demo.mp4"
+                    autoplay muted loop playsinline>
+                </video>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="block block--stacked" aria-labelledby="features-title">
+            <h2 class="block__title" id="features-title">//FEATURES</h2>
+
+            <ul class="features">
+                <li>
+                    <h3>Medicine Search</h3>
+                    <p>Search products and filter by category, price, availability and distance.</p>
+                </li>
+                <li>
+                    <h3>Pharmacy Map</h3>
+                    <p>Find nearby pharmacies on a map using geolocation.</p>
+                </li>
+                <li>
+                    <h3>Pickup or Delivery</h3>
+                    <p>Choose at checkout, with a delivery fee based on distance.</p>
+                </li>
+                <li>
+                    <h3>Order Tracking</h3>
+                    <p>Follow each order from pending to completed, with notifications.</p>
+                </li>
+                <li>
+                    <h3>Verified Pharmacies</h3>
+                    <p>Multi-step sign-up with license documents, approved by an admin.</p>
+                </li>
+                <li>
+                    <h3>Pharmacy Tools</h3>
+                    <p>Manage products, stock and orders, and accept or reject with a restock date.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Tech stack -->
+        <section class="block block--stacked" aria-labelledby="stack-title">
+            <h2 class="block__title" id="stack-title">//TECH STACK</h2>
+            <ul class="stack">
+                <li>Django</li>
+                <li>Python</li>
+                <!-- add the rest: database, maps, frontend, etc. -->
+            </ul>
+        </section>
+
+    </main>
+
+    <div data-include="footer"></div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
