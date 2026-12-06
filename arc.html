@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARC. — BuildByHannah</title>
+
+    <link rel="icon" type="image/png" href="/img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="css/project.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+    <div data-include="navbar"></div>
+    <main class="project">
+
+        <!-- Header -->
+        <header class="project-hero">
+            <h1 class="project-hero__title">//ARC.</h1>
+            <p class="project-hero__summary">
+                A Java scheduler that stores events in an AVL tree, so your
+                schedule stays sorted and conflict-free as it grows.
+            </p>
+            <p class="badge">Data structures project</p>
+
+            <div class="project-hero__links">
+                <a href="#" target="_blank" rel="noopener">GitHub <i class="bi bi-github"></i></a>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <!-- Problem -->
+        <section class="block block--stacked" aria-labelledby="problem-title">
+            <h2 class="block__title" id="problem-title">//THE PROBLEM</h2>
+            <div class="block__body">
+                <p>Schedulers that keep events in a plain list have to scan or re-sort it for every search, and double bookings slip through easily.</p>
+                <p>Arc. stores every event in a self-balancing AVL tree. Events stay in time order automatically, and the tree stays balanced, so each operation stays fast as the schedule grows.</p>
+            </div>
+        </section>
+
+        <!-- Screens -->
+        <section class="block block--stacked" aria-labelledby="screens-title">
+            <h2 class="block__title" id="screens-title">//SCREENS</h2>
+
+            <div class="screen">
+                <video
+                    class="screen__video"
+                    src="videos/arc. -demo.mp4"
+                    autoplay muted loop playsinline>
+                </video>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="block block--stacked" aria-labelledby="features-title">
+            <h2 class="block__title" id="features-title">//FEATURES</h2>
+
+            <ul class="features">
+                <li>
+                    <h3>Add and Delete Events</h3>
+                    <p>Schedule events with a title, date, time and duration, and remove them when plans change.</p>
+                </li>
+                <li>
+                    <h3>Sorted Schedule</h3>
+                    <p>An inorder traversal lists every event in chronological order with no extra sorting.</p>
+                </li>
+                <li>
+                    <h3>Next Event</h3>
+                    <p>Finds the earliest upcoming event in O(log n) time.</p>
+                </li>
+                <li>
+                    <h3>Date Filter</h3>
+                    <p>A range search visits only the parts of the tree inside the chosen dates.</p>
+                </li>
+                <li>
+                    <h3>Conflict Detection</h3>
+                    <p>Checks neighboring events to prevent double booking.</p>
+                </li>
+                <li>
+                    <h3>Save and Load</h3>
+                    <p>Export the schedule and load it back later.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Tech stack -->
+        <section class="block block--stacked" aria-labelledby="stack-title">
+            <h2 class="block__title" id="stack-title">//TECH STACK</h2>
+            <ul class="stack">
+                <li>Java</li>
+                <li>AVL Tree</li>
+                <!-- add your UI, e.g. Swing, JavaFX or console -->
+            </ul>
+        </section>
+
+    </main>
+    <div data-include="footer"></div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
