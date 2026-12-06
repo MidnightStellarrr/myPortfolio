@@ -15,3 +15,30 @@ async function loadIncludes() {
     }));
 }
 loadIncludes();
+
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+    const status = document.getElementById("form-status");
+    const button = contactForm.querySelector('button[type="submit"]');
+
+    contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        button.disabled = true;
+        status.textContent = "Sending...";
+
+        try {
+        const res = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" },
+        });
+        if (!res.ok) throw new Error(res.status);
+        contactForm.reset();
+        status.textContent = "Thanks! Your message was sent.";
+        } catch (err) {
+        status.textContent = "Something went wrong. Please email me directly.";
+        } finally {
+        button.disabled = false;
+        }
+    });
+}

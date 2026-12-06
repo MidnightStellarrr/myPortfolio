@@ -118,7 +118,7 @@
                 </div>
             </div>
 
-                <form class="contact__form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <form class="contact__form" id="contact-form" action="https://formspree.io/f/mqpbklak" method="POST">
                     <fieldset class="field-group">
                         <legend>Name (required)</legend>
                         <div class="field-row">
@@ -142,8 +142,10 @@
                         <label for="message">Message (required)</label>
                         <textarea id="message" name="message" rows="3" required></textarea>
                     </div>
+                    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <button type="submit" class="contact__submit">Send</button>
+                    <p class="contact__status" id="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
