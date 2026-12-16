@@ -42,3 +42,18 @@ if (contactForm) {
         }
     });
 }
+
+// ---------- About: flip card ----------
+const flipCard = document.getElementById("flip-card");
+if (flipCard) {
+    const btn = flipCard.querySelector(".flip-card__btn");
+    const front = flipCard.querySelector(".flip-card__front");
+    const back = flipCard.querySelector(".flip-card__back");
+
+    btn.addEventListener("click", () => {
+        const flipped = flipCard.classList.toggle("is-flipped");
+        btn.setAttribute("aria-pressed", String(flipped));
+        front.setAttribute("aria-hidden", String(flipped));
+        back.setAttribute("aria-hidden", String(!flipped));
+    });
+}
