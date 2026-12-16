@@ -81,6 +81,21 @@ body {
   border-top: 1px solid #0a3a18;
 }
 
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;   /* hover is detected on .hero instead */
+  z-index: 0;
+}
+
+.hero__inner {
+  position: relative;     /* keeps the text above the dots */
+  z-index: 1;
+}
+
 @media (max-width: 560px) {
     .hero__title span:last-child,
   .hero__sub { margin-left: calc(var(--size) * 0.8); }
