@@ -445,3 +445,33 @@ body {
   font-size: 14px;
   color: var(--neon-soft);
 }
+
+.hero__social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: calc(var(--size) * 8.1);
+  margin: 1.4rem 0 0 calc(var(--size) * 1.9);
+  font-size: 1.5rem;
+}
+
+.hero__social a {
+  color: var(--neon);
+  transition: text-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.hero__social a:hover {
+  text-shadow: 0 0 12px var(--neon);
+  transform: translateY(-2px);
+}
+
+.hero__social a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .hero__title span:last-child,
+  .hero__sub,
+  .hero__social { margin-left: calc(var(--size) * 0.8); }
+}
