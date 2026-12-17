@@ -281,95 +281,175 @@ body {
 }
 
 
-/* ---------- Projects ---------- */
+/* ---------- Projects (hover accordion) ---------- */
 .projects {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 700px);
-  column-gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
   padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* title + fading echoes */
-.projects__title-wrap {
-  display: flex;
-  flex-direction: column;
+.projects__head {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .projects__title {
   margin: 0;
   font-family: "Orbitron", "Segoe UI", sans-serif;
   font-weight: 900;
-  font-size: 65px;
-  line-height: 1.05;
+  font-size: clamp(30px, 5vw, 62px);
+  line-height: 1.1;
   letter-spacing: 0.03em;
   color: var(--neon);
 }
+
+.projects__sub {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--neon);
+}
+
+/* title + fading echoes */
 
 .projects__echo { user-select: none; }
 .projects__echo--1 { opacity: 0.42; }
 .projects__echo--2 { opacity: 0.26; }
 .projects__echo--3 { opacity: 0.1; }
 
+/* the accordion */
 .projects__list {
+  --n: 5;                 /* number of projects */
+  --h: 640px;             /* total height of the list */
+  --closed: 52px;         /* height of a closed row */
+  --gap: 8px;
+
   list-style: none;
   margin: 0;
   padding: 0;
+  height: var(--h);
   display: flex;
   flex-direction: column;
-  gap: 11px;                 /* space between bars */
+  gap: var(--gap);
 }
 
-.projects__list li {
-  width: var(--w, 100%);
-  margin-left: auto;         /* bars line up on the right edge */
+.proj {
+  flex: 0 0 var(--closed);
+  min-height: 0;
+  transition: flex-basis 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.projects__list a {
+.proj.is-open {
+  /* whatever is left after the closed rows and gaps */
+  flex-basis: calc(var(--h) - (var(--n) - 1) * (var(--closed) + var(--gap)));
+}
+
+.proj a {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #04140a;               /* dark green shows if an image is missing */
+  color: #fff;
+  text-decoration: none;
+}
+
+.proj__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 0.8s ease;
+}
+
+/* green-tinted dark overlay: heavier on closed rows, lighter on the open one */
+.proj a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(59, 65, 61, 0.55), rgba(0, 40, 12, 0.8));
+  transition: opacity 0.5s ease;
+}
+
+.proj.is-open a::after { opacity: 0.6; }
+.proj.is-open .proj__img { transform: scale(1); }
+
+/* logo + title */
+.proj__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: var(--closed);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  height: 85px;              /* bar height */
-  padding-inline: 24px;
-  border-radius: 6px;
-  background: var(--neon);
-  color: #000;
-  text-decoration: none;
-  font-family: "Orbitron", "Segoe UI", sans-serif;
-  font-weight: 900;
-  font-size: 30px;           /* project name */
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  gap: 12px;
+  padding-inline: 20px;
 }
 
-.projects__list a .arrow {
-  width: 28px;
-  height: 28px;
+.proj__logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.proj__name {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: white;
+}
+
+/* description + arrow, only visible on the open row */
+.proj__foot {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.proj.is-open .proj__foot {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+
+.proj__desc { max-width: 26rem; font-size: 15px; line-height: 1.4; }
+
+.proj .arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--neon);
   stroke-width: 2.5;
   stroke-linecap: square;
 }
 
-.projects__list a:hover {
-  transform: translateX(-6px);
-  background: var(--neon-soft);
-}
+.proj a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
 
-.projects__list a:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
+.proj:not(.is-open) a { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects__list a { transition: none; }
-  .projects__list a:hover { transform: none; }
+  .proj, .proj__img, .proj a::after, .proj__foot { transition: none; }
 }
 
 @media (max-width: 720px) {
-  .projects { grid-template-columns: 1fr; row-gap: 1.75rem; }
+  .projects__list { --h: 520px; --closed: 48px; }
 }
 
 /* ---------- Tech stack ---------- */

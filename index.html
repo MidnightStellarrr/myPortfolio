@@ -61,7 +61,7 @@
                 <div class="flip-card__inner">
                     <!-- front -->
                     <div class="flip-card__face flip-card__front">
-                        <img src="img/id_profile.jpg" alt="Portrait of Hannah">
+                        <img src="img/about_sec/id_profile.jpg" alt="Portrait of Hannah">
                         <div class="flip-card__caption">
                             <h3>Full Stack Developer</h3>
                             <p>Backend at the core. UI in the details.</p>
@@ -70,7 +70,7 @@
 
                     <!-- back (green overlay) -->
                     <div class="flip-card__face flip-card__back">
-                        <img src="img/about_me_backPic.jpeg" alt="">
+                        <img src="img/about_sec/about_me_backPic.jpeg" alt="">
                         <div class="flip-card__caption">
                             <h3>Artist &amp; Designer</h3>
                             <p>Digital and traditional art, with an eye for layout.</p>
@@ -83,36 +83,63 @@
         <!-- Add sections with id="about", "projects", etc. so the nav links scroll to them -->
         <section class="projects" id="projects" aria-labelledby="projects-title">
             <div class="projects__title-wrap">
-                <h2 class="projects__title" id="projects-title">//PROJECTS</h2>
-                <span class="projects__title projects__echo projects__echo--1" aria-hidden="true">//PROJECTS</span>
-                <span class="projects__title projects__echo projects__echo--2" aria-hidden="true">//PROJECTS</span>
-                <span class="projects__title projects__echo projects__echo--3" aria-hidden="true">//PROJECTS</span>
+                <header class="projects__head">
+                    <h2 class="projects__title" id="projects-title">//THINGS I'VE BUILT</h2>
+                    <p class="projects__sub">Not tutorials. Not prototypes. Working web apps built from the ground up.</p>
+                </header>
             </div>
 
-            <ul class="projects__list">
-                <li style="--w: 73%">
-                    <a href="studylink.html" target="_blank" rel="noopener">Studylink
-                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+            <ul class="projects__list" id="projects-list">
+                <li class="proj is-open">
+                    <a href="studylink.html" target="_blank" rel="noopener">
+                        <img class="proj__img" src="img/project_sec/studylink_webPhoto.png" alt="">
+                        <span class="proj__bar">
+                            <img class="proj__logo" src="img/project_sec/studyLink_logo.png" alt="">
+                            <span class="proj__name">Studylink</span>
+                        </span>
+                        <span class="proj__foot">
+                            <span class="proj__desc">Find study partners, join groups and learn with AI support.</span>
+                            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                        </span>
                     </a>
                 </li>
-                <li style="--w: 87%">
-                    <a href="pharmahub.html" target="_blank" rel="noopener">PharmaHub
-                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                <li class="proj">
+                    <a href="arc.html" target="_blank" rel="noopener">
+                        <img class="proj__img" src="img/project_sec/arc_webPhoto.png" alt="">
+                        <span class="proj__bar">
+                            <img class="proj__logo" src="img/project_sec/arc_logo.png" alt="">
+                            <span class="proj__name">Arc.</span>
+                        </span>
+                        <span class="proj__foot">
+                            <span class="proj__desc">A Java scheduler built on an AVL tree.</span>
+                            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                        </span>
                     </a>
                 </li>
-                <li style="--w: 48%">
-                    <a href="arc.html" target="_blank" rel="noopener">Arc.
-                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                <li class="proj">
+                    <a href="mercare.html" target="_blank" rel="noopener">
+                        <img class="proj__img" src="img/project_sec/mercare_webPhoto.png" alt="">
+                        <span class="proj__bar">
+                            <img class="proj__logo" src="img/project_sec/mercare_logo.png" alt="">
+                            <span class="proj__name">Mercare</span>
+                        </span>
+                        <span class="proj__foot">
+                            <span class="proj__desc">A medicine marketplace for customers and verified pharmacies.</span>
+                            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                        </span>
                     </a>
                 </li>
-                <li style="--w: 68%">
-                    <a href="mercare.html" target="_blank" rel="noopener">Mercare
-                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
-                    </a>
-                </li>
-                <li style="--w: 100%">
-                    <a href="smashlab.html" target="_blank" rel="noopener">Smashlab
-                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                <li class="proj">
+                    <a href="smashlab.html" target="_blank" rel="noopener">
+                        <img class="proj__img" src="img/project_sec/smashlab_webPhoto.png" alt="">
+                        <span class="proj__bar">
+                            <img class="proj__logo" src="img/project_sec/smashLab_logo.png" alt="">
+                            <span class="proj__name">Smashlab</span>
+                        </span>
+                        <span class="proj__foot">
+                            <span class="proj__desc">Court booking and facility management — from real-time slot availability to front-desk check-in.</span>
+                            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                        </span>
                     </a>
                 </li>
             </ul>

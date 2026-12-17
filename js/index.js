@@ -60,3 +60,20 @@ if (flipCard) {
         }
     });
 }
+
+// ---------- Projects: click accordion ----------
+const projectList = document.getElementById("projects-list");
+if (projectList) {
+    const rows = [...projectList.children];
+
+    rows.forEach((row) => {
+        row.addEventListener("click", (e) => {
+        // closed row: the first click opens it (and the previous one closes)
+        if (!row.classList.contains("is-open")) {
+            e.preventDefault();
+            rows.forEach((r) => r.classList.toggle("is-open", r === row));
+        }
+        // open row: the click follows the link to the project page
+        });
+    });
+}
