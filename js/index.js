@@ -44,16 +44,19 @@ if (contactForm) {
 }
 
 // ---------- About: flip card ----------
+// Mouse: flips on hover (CSS). Touch and keyboard: tap or press Enter/Space.
 const flipCard = document.getElementById("flip-card");
 if (flipCard) {
-    const btn = flipCard.querySelector(".flip-card__btn");
-    const front = flipCard.querySelector(".flip-card__front");
-    const back = flipCard.querySelector(".flip-card__back");
+    const toggle = () => flipCard.classList.toggle("is-flipped");
 
-    btn.addEventListener("click", () => {
-        const flipped = flipCard.classList.toggle("is-flipped");
-        btn.setAttribute("aria-pressed", String(flipped));
-        front.setAttribute("aria-hidden", String(flipped));
-        back.setAttribute("aria-hidden", String(!flipped));
+    flipCard.addEventListener("click", () => {
+        if (matchMedia("(hover: none)").matches) toggle();   // taps only, so a mouse click doesn't fight the hover
+    });
+
+    flipCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+        }
     });
 }
