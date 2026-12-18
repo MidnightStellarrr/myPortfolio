@@ -143,9 +143,32 @@ body {
   aspect-ratio: 241 / 86;
   margin-bottom: 18px;
   overflow: hidden;
-  isolation: isolate;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, #03481a 0%, #07842c 55%, #04561b 100%);
+  background: var(--card);              /* green shows while the image is missing */
+}
+
+.showcase__banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showcase__banner-text {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  z-index: 1;
+  max-width: 7.5em;
+  transform: translateY(-50%);
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(11px, 1.35vw, 17px);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);   /* keeps it readable over bright areas */
 }
 
 /* soft blobs that drift around */
@@ -359,4 +382,121 @@ body {
 @media (max-width: 720px) {
   .showcase { grid-template-columns: 1fr; row-gap: 48px; }
   .showcase__img { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Why (text + animated card) ---------- */
+.why {
+  --radius: 28px;
+
+  margin-top: 100px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  align-items: start;
+}
+
+.why__title {
+  margin: 0;
+  max-width: 13em;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 60px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.why__text p {
+  max-width: 24em;
+  margin: 36px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--neon-soft);
+}
+
+.why__right p {
+  margin: 30px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--neon-soft);
+}
+
+/* the card */
+.why__card {
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0a5a28;
+}
+
+.why__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the X: two arms inside one rotating square */
+.why__x {
+  position: relative;
+  width: 50%;
+  aspect-ratio: 1;
+  filter: blur(7px);                           /* the soft, out-of-focus look */
+  animation: why-spin 30s linear infinite;
+}
+
+.why__arm {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 32%;
+  border-radius: 8px;
+  background: #46ad3a;
+  box-shadow: 0 0 50px rgba(80, 210, 80, 0.55);
+}
+
+.why__arm--1 {
+  width: 100%;
+  transform: rotate(45deg);
+  animation: why-sway-1 7s ease-in-out infinite alternate;
+}
+
+.why__arm--2 {
+  width: 84%;
+  background: #3b9c38;
+  transform: rotate(-45deg);
+  animation: why-sway-2 9s ease-in-out infinite alternate;
+}
+
+@keyframes why-spin   { to { transform: rotate(360deg); } }
+
+@keyframes why-sway-1 {
+  from { transform: rotate(36deg) scaleX(0.9); }
+  to   { transform: rotate(54deg) scaleX(1.06); }
+}
+
+@keyframes why-sway-2 {
+  from { transform: rotate(-54deg) scaleX(1.05); }
+  to   { transform: rotate(-36deg) scaleX(0.85); }
+}
+
+/* film grain over everything */
+.why__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why__x, .why__arm { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .why { grid-template-columns: 1fr; row-gap: 40px; margin-top: 64px; }
 }
