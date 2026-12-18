@@ -707,3 +707,68 @@ body {
   .player__row { gap: 8px; }
   .player__big { width: 56px; height: 56px; }
 }
+
+/* ---------- Tech stack (icon cards) ---------- */
+.toolkit__title { 
+  text-align: center; 
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 60px;
+}
+
+.toolkit {
+  margin-top: 100px;
+  --card-w: 104px;           
+  --card-gap: 16px; 
+}
+
+.toolkit__grid {
+  list-style: none;
+  margin: 28px auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--card-gap);
+  max-width: 900px;   /* 4 cards per row, then wraps */
+}
+
+.toolkit__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: var(--card-w);
+  padding: 18px 50px 16px;
+  border: 2px solid #0b5a22;
+  border-radius: 20px;
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.toolkit__card:hover {
+  border-color: var(--neon);
+  transform: translateY(-4px);
+}
+
+
+.toolkit__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+}
+
+.toolkit__icon img,
+.toolkit__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* shows the whole image, no cropping */
+}
+
+.toolkit__name {
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--neon-soft);
+}
