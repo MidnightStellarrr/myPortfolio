@@ -80,9 +80,6 @@
   transition: transform 0.5s ease;
 }
 
-.featured:hover img,
-.post:hover img { transform: scale(1.04); }
-
 .featured h2 {
   margin: 0;
   font-family: "Orbitron", "Segoe UI", sans-serif;
@@ -113,4 +110,4 @@
   color: var(--neon);
 }
 
-.featured:hover .more { text-shadow: 0 0 10px var(--neon); }
+.blog a.more { color: var(--neon); }     /* beats the general ".blog a { color: inherit }" rule */
