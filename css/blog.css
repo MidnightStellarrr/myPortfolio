@@ -111,3 +111,45 @@
 }
 
 .blog a.more { color: var(--neon); }     /* beats the general ".blog a { color: inherit }" rule */
+
+/* ---------- Post list ---------- */
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 30px;
+}
+
+.post {
+  margin-top: 80px;
+}
+
+.post h3 {
+  margin: 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: var(--neon);
+}
+
+.post__sum {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neon-soft);
+}
+
+.post .more { margin-top: 18px; font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .posts { grid-template-columns: 1fr; }
+  .blog__label { margin-top: 56px; }
+}
