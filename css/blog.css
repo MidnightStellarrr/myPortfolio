@@ -1,0 +1,116 @@
+/* ---------- Blog ---------- */
+.blog {
+  padding: 40px clamp(1.25rem, 4vw, 3.5rem) 96px;   /* top, left/right (same as .project), bottom */
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.blog__label {
+  margin: 96px 0 32px;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: 0.04em;
+  color: var(--neon);
+}
+
+/* shared bits */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: rgba(0, 255, 85, 0.7);
+}
+
+.tag {
+  padding: 4px 14px;
+  border: 1px solid #0b7a2c;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neon);
+}
+
+.blog a { text-decoration: none; color: inherit; }
+.blog a:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+/* featured post */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.featured__img,
+.post__img {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #05701e;                  /* green shows while an image is missing */
+}
+
+.featured__img { aspect-ratio: 16 / 10; }
+.post__img { aspect-ratio: 16 / 10; margin-bottom: 20px; }
+
+.featured__img img,
+.post__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.featured:hover img,
+.post:hover img { transform: scale(1.04); }
+
+.featured h2 {
+  margin: 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 2.8vw, 34px);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--neon);
+}
+
+.featured__sum {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--neon-soft);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.featured:hover .more { text-shadow: 0 0 10px var(--neon); }
