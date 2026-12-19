@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmashLab — BuildByHannah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smashlab — BuildByHannah</title>
 
-    <link rel="icon" type="image/png" href="/img/logo.png">
+    <link rel="icon" type="image/png" href="img/logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,8 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/project.css">
 </head>
-</head>
-<body>
+<body id="top">
+
     <div data-include="navbar"></div>
 
     <main class="project">
@@ -27,35 +27,131 @@
         <header class="project-hero">
             <h1 class="project-hero__title">//SMASHLAB</h1>
             <p class="project-hero__summary">
-                <!-- one sentence on what Smashlab is -->
-                Replace this with a one-line description of Smashlab.
+                A badminton court booking system that shows open courts and
+                lets players reserve a time slot in a few steps.
             </p>
-            <p class="badge">Under development</p>
+            <p class="badge">Backend in Development</p>
 
             <div class="project-hero__links">
-                <!-- add only links that exist, e.g. a GitHub repo -->
                 <a href="#" target="_blank" rel="noopener">GitHub <i class="bi bi-github"></i></a>
             </div>
         </header>
 
-        <hr class="divider">
+        <!-- Highlights -->
+        <section class="showcase" aria-label="Smashlab highlights">
 
-        <!-- Status -->
-        <section class="block block--stacked" aria-labelledby="status-title">
-            <h2 class="block__title" id="status-title">//COMING SOON</h2>
-            <div class="block__body">
-                <p>Smashlab is currently under development. Screens, features and a live demo will be added here as the project progresses.</p>
+            <article class="showcase__col">
+                <div class="showcase__img">
+                    <img src="img/projectPage/smashlab/column1.jpeg" alt="Court availability overview">
+                </div>
+                <h2>Live Court Availability</h2>
+                <p>See which courts and time slots are open at a glance, so players don't have to message the venue to ask.</p>
+            </article>
+
+            <article class="showcase__col">
+                <div class="showcase__banner">
+                    <img src="img/projectPage/smashlab/showcase_banner.jpg" alt="">
+                    <span class="showcase__banner-text">Book. Smash. Repeat.</span>
+                </div>
+
+                <div class="showcase__img">
+                    <img src="img/projectPage/smashlab/column2.jpeg" alt="Booking flow">
+                </div>
+                <h2>Simple Booking</h2>
+                <p>Pick a court, a date and a time, then confirm. Slots that are already taken can't be booked twice.</p>
+            </article>
+
+            <article class="showcase__col">
+                <div class="showcase__img">
+                    <img src="img/projectPage/smashlab/column3.jpeg" alt="My bookings page">
+                </div>
+                <h2>Manage Your Bookings</h2>
+                <p>Players can review and cancel their reservations, and the venue can keep every court's schedule in one place.</p>
+            </article>
+
+        </section>
+
+        <!-- Why -->
+        <section class="why" aria-labelledby="why-title">
+            <div class="why__text">
+                <h2 class="why__title" id="why-title">Why booking a court shouldn't take a dozen messages</h2>
+                <p>Reserving a badminton court often means messaging the venue, waiting for a reply, and hoping nobody else booked the same slot.</p>
+            </div>
+
+            <div class="why__right">
+                <div class="why__card">
+                    <img src="img/projectPage/smashlab/why__right.jpg" alt="Illustration of a glowing green shuttlecock">
+                </div>
+                <p>Smashlab puts every court's schedule in one place. Players see what's open and reserve it themselves, and the system keeps each slot to one booking, so there's less back and forth for players and venue staff.</p>
             </div>
         </section>
 
-        <!-- Tech stack (optional) -->
-        <section class="block block--stacked" aria-labelledby="stack-title">
-            <h2 class="block__title" id="stack-title">//PLANNED STACK</h2>
-            <ul class="stack">
-                <!-- replace with what you plan to use -->
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
+        <!-- Web demo -->
+        <div class="player" id="player">
+            <video class="player__video" src="videos/smashlab-demo.mp4"
+                poster="img/studylink/poster.png" preload="metadata" playsinline controls></video>
+
+            <button class="player__big" type="button" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+
+            <div class="player__bar">
+                <input class="player__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+
+                <div class="player__row">
+                    <button class="player__btn" type="button" data-act="play" aria-label="Play">
+                        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                    </button>
+
+                    <div class="player__volume">
+                        <button class="player__btn" type="button" data-act="mute" aria-label="Mute">
+                            <svg class="ico-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
+                        <input class="player__vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+                    </div>
+
+                    <span class="player__time">0:00 / 0:00</span>
+
+                    <div class="player__speed">
+                        <button class="player__btn player__speed-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Playback speed">
+                            <span class="player__speed-label">1x</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <ul class="player__speed-menu">
+                            <li><button type="button" data-speed="0.5">0.5x</button></li>
+                            <li><button type="button" data-speed="1" class="is-active">1x</button></li>
+                            <li><button type="button" data-speed="1.25">1.25x</button></li>
+                            <li><button type="button" data-speed="1.5">1.5x</button></li>
+                            <li><button type="button" data-speed="2">2x</button></li>
+                        </ul>
+                    </div>
+
+                    <button class="player__btn" type="button" data-act="fullscreen" aria-label="Fullscreen">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech stack -->
+        <section class="block block--stacked toolkit" aria-labelledby="stack-title">
+            <h2 class="block__title toolkit__title" id="stack-title">TECH STACK</h2>
+
+            <ul class="toolkit__grid">
+                <li class="toolkit__card">
+                    <span class="toolkit__icon"><img src="img/projectPage/smashlab/html_logo.png" alt=""></span>
+                    <span class="toolkit__name">HTML</span>
+                </li>
+                <li class="toolkit__card">
+                    <span class="toolkit__icon"><img src="img/projectPage/smashlab/css_logo.png" alt=""></span>
+                    <span class="toolkit__name">CSS</span>
+                </li>
+                <li class="toolkit__card">
+                    <span class="toolkit__icon"><img src="img/projectPage/smashlab/javaS_logo.png" alt=""></span>
+                    <span class="toolkit__name">JavaScript</span>
+                </li>
             </ul>
         </section>
 
@@ -63,6 +159,7 @@
 
     <div data-include="footer"></div>
 
+    <script src="js/projects.js"></script>
     <script src="js/index.js"></script>
 </body>
 </html>
