@@ -27,7 +27,7 @@
 .site-nav__links {
     display: flex;
     gap: clamp(1rem, 3vw, 2.25rem);
-    font-size: 0.8rem;
+    font-size: 15px;
 }
 
 .site-nav__links a {
