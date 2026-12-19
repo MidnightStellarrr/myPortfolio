@@ -153,3 +153,22 @@
   .posts { grid-template-columns: 1fr; }
   .blog__label { margin-top: 56px; }
 }
+
+/* ---------- Closing line ---------- */
+.blog__end {
+  margin: 96px 0 0;
+  padding-top: 28px;
+  font-size: 15px;
+  color: #0b7a2c;                      /* dim green, like your screenshot */
+}
+
+.blog__end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--neon);
+}
+
+.blog__end a:hover { text-shadow: 0 0 10px var(--neon); }
