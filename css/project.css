@@ -772,3 +772,9 @@ body {
   line-height: 1.25;
   color: var(--neon-soft);
 }
+
+.toolkit__icon i {
+  font-size: 48px;
+  line-height: 1;
+  color: var(--neon-soft);
+}
