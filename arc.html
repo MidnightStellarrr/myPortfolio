@@ -28,76 +28,48 @@
                 schedule stays sorted and conflict-free as it grows.
             </p>
             <p class="badge">Data structures project</p>
+            <p class="badge">UI Prototype in development</p>
 
             <div class="project-hero__links">
+                <a href="#" target="_blank" rel="noopener">UI Prototype
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                </a>
                 <a href="#" target="_blank" rel="noopener">GitHub <i class="bi bi-github"></i></a>
             </div>
         </header>
 
-        <hr class="divider">
+        <!-- Highlights -->
+        <section class="showcase" aria-label="Arc. highlights">
 
-        <!-- Problem -->
-        <section class="block block--stacked" aria-labelledby="problem-title">
-            <h2 class="block__title" id="problem-title">//THE PROBLEM</h2>
-            <div class="block__body">
-                <p>Schedulers that keep events in a plain list have to scan or re-sort it for every search, and double bookings slip through easily.</p>
-                <p>Arc. stores every event in a self-balancing AVL tree. Events stay in time order automatically, and the tree stays balanced, so each operation stays fast as the schedule grows.</p>
-            </div>
-        </section>
+            <article class="showcase__col">
+                <div class="showcase__img">
+                    <img src="img/projectPage/arc/column1.jpeg" alt="Schedule view with events sorted by time">
+                </div>
+                <h2>Always-Sorted Schedule</h2>
+                <p>Events live in an AVL tree, so an inorder traversal lists them in time order with no extra sorting.</p>
+            </article>
 
-        <!-- Screens -->
-        <section class="block block--stacked" aria-labelledby="screens-title">
-            <h2 class="block__title" id="screens-title">//SCREENS</h2>
+            <article class="showcase__col">
+                <div class="showcase__banner">
+                    <img src="img/projectPage/arc/showcase_banner.jpg" alt="">
+                    <span class="showcase__banner-text">Balanced by design</span>
+                </div>
 
-            <div class="screen">
-                <video
-                    class="screen__video"
-                    src="videos/arc. -demo.mp4"
-                    autoplay muted loop playsinline>
-                </video>
-            </div>
-        </section>
+                <div class="showcase__img">
+                    <img src="img/projectPage/arc/column2.jpeg" alt="Add-event dialog showing a conflict warning">
+                </div>
+                <h2>Conflict-Free Booking</h2>
+                <p>Before adding an event, Arc. checks the events right before and after it, so double bookings are caught immediately.</p>
+            </article>
 
-        <!-- Features -->
-        <section class="block block--stacked" aria-labelledby="features-title">
-            <h2 class="block__title" id="features-title">//FEATURES</h2>
+            <article class="showcase__col">
+                <div class="showcase__img">
+                    <img src="img/projectPage/arc/column3.jpeg" alt="Date range filter and next event view">
+                </div>
+                <h2>Fast Search &amp; Filters</h2>
+                <p>Jump to the next upcoming event, or filter by date range, without scanning the whole schedule.</p>
+            </article>
 
-            <ul class="features">
-                <li>
-                    <h3>Add and Delete Events</h3>
-                    <p>Schedule events with a title, date, time and duration, and remove them when plans change.</p>
-                </li>
-                <li>
-                    <h3>Sorted Schedule</h3>
-                    <p>An inorder traversal lists every event in chronological order with no extra sorting.</p>
-                </li>
-                <li>
-                    <h3>Next Event</h3>
-                    <p>Finds the earliest upcoming event in O(log n) time.</p>
-                </li>
-                <li>
-                    <h3>Date Filter</h3>
-                    <p>A range search visits only the parts of the tree inside the chosen dates.</p>
-                </li>
-                <li>
-                    <h3>Conflict Detection</h3>
-                    <p>Checks neighboring events to prevent double booking.</p>
-                </li>
-                <li>
-                    <h3>Save and Load</h3>
-                    <p>Export the schedule and load it back later.</p>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Tech stack -->
-        <section class="block block--stacked" aria-labelledby="stack-title">
-            <h2 class="block__title" id="stack-title">//TECH STACK</h2>
-            <ul class="stack">
-                <li>Java</li>
-                <li>AVL Tree</li>
-                <!-- add your UI, e.g. Swing, JavaFX or console -->
-            </ul>
         </section>
 
     </main>
