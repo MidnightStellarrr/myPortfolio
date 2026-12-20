@@ -541,7 +541,7 @@ body {
   margin: 0 0 80px;
   font-family: "Orbitron", "Segoe UI", sans-serif;
   font-weight: 900;
-  font-size: 130px;
+  font-size: clamp(32px, 9vw, 130px);
   line-height: 1;
   letter-spacing: 0.03em;
   color: var(--neon);
