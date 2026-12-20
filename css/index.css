@@ -2,6 +2,9 @@
     --bg: #000;
     --neon: #00ff55;
     --neon-soft: #6bffa3;
+
+    --page-max: 1200px;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem); 
     
 }
 
@@ -12,7 +15,11 @@ main {
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { 
+  scroll-behavior: smooth; 
+  scroll-padding-top: 5rem; 
+  overflow-x: clip;
+}
 
 body {
     margin: 0;
@@ -23,7 +30,11 @@ body {
 
 /* ---------- Hero ---------- */
 .hero {
+    position: relative;
+    width: 100vw;                          /* new: full screen width */
+    margin-left: calc(50% - 50vw);         /* new: breaks out of the centered main */
     min-height: calc(100vh - 4.5rem);
+    min-height: calc(100svh - 4.5rem);
     display: grid;
     place-items: center;
     padding: 3rem clamp(1rem, 4vw, 3rem) 5rem;
@@ -31,7 +42,7 @@ body {
 }
 
 .hero__inner {
-    --size: clamp(2rem, 7.4vw, 6rem);
+    --size: clamp(1.5rem, 7.4vw, 6rem);
     width: fit-content;
 }
 
@@ -97,8 +108,12 @@ body {
 }
 
 @media (max-width: 560px) {
-    .hero__title span:last-child,
-  .hero__sub { margin-left: calc(var(--size) * 0.8); }
+  .hero__title span:last-child,
+  .hero__sub,
+  .hero__social { margin-left: calc(var(--size) * 0.8); }
+
+  .hero__sub { width: auto; max-width: 22rem; padding-inline: 0; }
+  .hero__social { width: auto; }
 }
 
 /* ---------- About ---------- */
@@ -472,7 +487,7 @@ body {
   flex-direction: column;
   font-family: "Orbitron", "Segoe UI", sans-serif;
   font-weight: 900;
-  font-size: 90px;
+  font-size: clamp(44px, 9vw, 90px);
   line-height: 1.05;
   letter-spacing: 0.03em;
   pointer-events: none;
@@ -518,17 +533,21 @@ body {
   .tech__cloud li { animation: none; }
 }
 
-/* small screens: pills wrap under the title instead of floating */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .tech { min-height: 0; }
-  .tech__title { position: static; margin-bottom: 28px; font-size: 40px; }
+  .tech__title {
+    position: static;
+    transform: none;                 /* the missing line */
+    margin-bottom: 28px;
+    font-size: 40px;
+  }
   .tech__cloud {
     position: static;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
-  .tech__cloud li { position: static; }
+  .tech__cloud li { position: static; animation: none;}
 }
 
 /* ---------- Contact ---------- */
@@ -541,7 +560,7 @@ body {
   margin: 0 0 80px;
   font-family: "Orbitron", "Segoe UI", sans-serif;
   font-weight: 900;
-  font-size: clamp(32px, 9vw, 130px);
+  font-size: clamp(28px, 9vw, 119px);
   line-height: 1;
   letter-spacing: 0.03em;
   color: var(--neon);
@@ -701,4 +720,12 @@ body {
   .hero__title span:last-child,
   .hero__sub,
   .hero__social { margin-left: calc(var(--size) * 0.8); }
+}
+
+.contact__social a,
+.hero__social a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
