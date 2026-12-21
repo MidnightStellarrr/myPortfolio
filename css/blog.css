@@ -172,3 +172,7 @@
 }
 
 .blog__end a:hover { text-shadow: 0 0 10px var(--neon); }
+
+@media (max-width: 860px) {
+  .featured { grid-template-columns: 1fr; gap: 24px; }
+}
