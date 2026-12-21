@@ -77,3 +77,35 @@ if (projectList) {
         });
     });
 }
+
+// ---------- Navbar: mobile burger menu ----------
+function setMenu(open) {
+  const nav = document.getElementById("site-nav");
+  if (!nav) return;
+  const btn = nav.querySelector(".site-nav__toggle");
+  nav.classList.toggle("is-menu-open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (!open) closeDropdowns();
+}
+
+document.addEventListener("click", (e) => {
+  const nav = document.getElementById("site-nav");
+  if (!nav) return;
+
+  if (e.target.closest(".site-nav__toggle")) {
+    setMenu(!nav.classList.contains("is-menu-open"));
+  } else if (nav.classList.contains("is-menu-open")) {
+    // close after tapping a link, or when tapping outside the header
+    if (e.target.closest(".site-nav__links a") || !e.target.closest("#site-nav")) setMenu(false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+
+// if the window grows back to desktop size, reset the menu
+window.matchMedia("(min-width: 1101px)").addEventListener("change", (e) => {
+  if (e.matches) setMenu(false);
+});
