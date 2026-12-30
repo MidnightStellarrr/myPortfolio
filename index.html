@@ -39,24 +39,9 @@
         <hr class="divider">
 
         <section class="about" id="about" aria-labelledby="about-title">
-            <div class="about__text">
-                <h2 class="about__title" id="about-title">//HELLO,</h2>
+            <h2 class="visually-hidden" id="about-title">About me</h2>
 
-                <p class="about__intro">I'm a 3rd-year BSIT student and full stack developer who builds web applications end to end. I handle the whole build from database schema and backend APIs to the interface. I'm most comfortable on the backend while still caring about how the frontend looks and feels.</p>
-
-                <div class="about__details">
-                    <div>
-                        <h3>//CORE STACK</h3>
-                        <p>JavaScript, Node/Express, PostgreSQL, React, Git/GitHub</p>
-                    </div>
-                    <div>
-                        <h3>//ART SIDE</h3>
-                        <p>Outside development, I do digital and traditional art. It's where my eye for layout and visual detail comes from.
-                            <a href="https://your-drawnbyhannah-site.com" target="_blank" rel="noopener">See my art </a></p>
-                    </div>
-                </div>
-            </div>
-
+            <!-- left: flip card (same markup as before) -->
             <div class="flip-card" id="flip-card" tabindex="0" aria-label="Profile card. Hover, or press Enter, to flip it.">
                 <div class="flip-card__inner">
                     <!-- front -->
@@ -77,6 +62,24 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- right: intro + artistic side -->
+            <div class="about__text">
+                <p class="about__intro">I'm a 3rd-year BSIT student and full stack developer who builds web applications end to end. I handle the whole build from database schema and backend APIs to the interface. I'm most comfortable on the backend while still caring about how the frontend looks and feels.</p>
+
+                <article class="art">
+                    <img class="art__img" src="img/about_sec/art_side.jpg" alt="">
+
+                    <a class="art__link" href="https://your-drawnbyhannah-site.com" target="_blank" rel="noopener">Visit my artworks
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </a>
+
+                    <div class="art__body">
+                        <h3>//ARTISTIC SIDE</h3>
+                        <p>Outside development, I do digital and traditional art. It's where my eye for layout and visual detail comes from.</p>
+                    </div>
+                </article>
             </div>
         </section>
 
