@@ -1,0 +1,206 @@
+/* ---------- Blog post page (shared by all articles) ---------- */
+.post-page {
+  max-width: var(--page-max, 1200px);
+  margin-inline: auto;
+  padding: 24px var(--gutter, 56px) 96px;
+}
+
+/* top row */
+.post-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-top a { color: var(--neon); text-decoration: none; }
+
+.post-top__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-top__back svg,
+.post-end svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-top__blog {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.post-top a:hover,
+.post-end a:hover { text-shadow: 0 0 10px var(--neon); }
+
+.post-page a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* title + summary */
+.post-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 72px 0 64px;
+}
+
+.post-head__title {
+  margin: 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(24px, 3.8vw, 48px);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.post-head__sum {
+  max-width: 26rem;
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(0, 255, 85, 0.62);
+}
+
+/* cover photo */
+.post-cover {
+  margin: 0;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  border-radius: 0;                    /* use 24px for rounded corners like the blog cards */
+  background: #04140a;                 /* dark green shows if the photo is missing */
+}
+
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* meta row */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 28px 0 0;
+  font-size: 13px;
+  color: rgba(0, 255, 85, 0.7);
+}
+
+.post-tag {
+  padding: 4px 14px;
+  border: 1px solid #0b7a2c;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neon);
+}
+
+/* article text */
+.post-body {
+  max-width: 44rem;
+  margin: 56px auto 0;
+}
+
+.post-body p,
+.post-body li {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--neon-soft);
+}
+
+.post-body p { margin: 0 0 1.2em; }
+
+.post-body h2 {
+  margin: 56px 0 16px;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: clamp(18px, 2.2vw, 24px);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.post-body ol,
+.post-body ul { margin: 0 0 1.4em; padding-left: 1.4em; }
+.post-body li { margin-bottom: 0.6em; padding-left: 0.2em; }
+.post-body strong { color: var(--neon); }
+
+.post-body a { color: var(--neon); text-decoration: underline; text-underline-offset: 3px; }
+.post-body a:hover { text-shadow: 0 0 10px var(--neon); }
+
+/* images inside the article */
+.post-figure { margin: 36px 0; }
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  border-radius: 16px;
+  background: #04140a;
+}
+
+.post-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(0, 255, 85, 0.7);
+}
+
+/* end of post */
+.post-end {
+  max-width: 44rem;
+  margin: 64px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #0a3a18;
+}
+
+.post-end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-decoration: none;
+}
+
+/* tablets and phones */
+@media (max-width: 860px) {
+  .post-head { grid-template-columns: 1fr; gap: 24px; padding: 48px 0 40px; }
+  .post-head__sum { max-width: 34rem; margin-top: 0; }
+  .post-cover { aspect-ratio: 16 / 9; }
+  .post-body { margin-top: 40px; }
+}
+
+@media (max-width: 560px) {
+  .post-top__blog { font-size: 18px; }
+  .post-body p,
+  .post-body li { font-size: 16px; }
+  .post-body h2 { margin-top: 44px; }
+}

@@ -1,18 +1,36 @@
 // Loads components/<name>.html into every <div data-include="<name>">.
 // The placeholder is replaced (not wrapped) so sticky and full-width
 // layouts keep working.
+/* ---------- 1. Navbar and footer (components) ---------- */
+// data-root on <body> says where the site root is: "" on top-level pages, "../" inside /blog/.
 async function loadIncludes() {
-    const slots = document.querySelectorAll("[data-include]");
-    await Promise.all([...slots].map(async (slot) => {
-        const name = slot.dataset.include;
-        try {
-        const res = await fetch(`components/${name}.html`);
-        if (!res.ok) throw new Error(res.status);
-        slot.outerHTML = await res.text();
-        } catch (err) {
-        console.error(`Could not load components/${name}.html. Use a local server (not file://).`, err);
-        }
-    }));
+  const ROOT = document.body.dataset.root || "";
+  const slots = document.querySelectorAll("[data-include]");
+
+  await Promise.all([...slots].map(async (slot) => {
+    const name = slot.dataset.include;
+    try {
+      const res = await fetch(`${ROOT}components/${name}.html`, { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+
+      const tpl = document.createElement("template");
+      tpl.innerHTML = await res.text();
+
+      // point the component's relative links and images at the site root
+      if (ROOT) {
+        tpl.content.querySelectorAll("[href], [src]").forEach((el) => {
+          ["href", "src"].forEach((attr) => {
+            const v = el.getAttribute(attr);
+            if (v && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(v)) el.setAttribute(attr, ROOT + v);
+          });
+        });
+      }
+
+      slot.replaceWith(tpl.content);
+    } catch (err) {
+      console.error(`Could not load ${ROOT}components/${name}.html. Use a local server (not file://).`, err);
+    }
+  }));
 }
 loadIncludes();
 
