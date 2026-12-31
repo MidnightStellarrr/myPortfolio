@@ -166,3 +166,9 @@ if (projectList) {
         if (e.matches) setMenu(false);
     });
 })();
+
+/* ---------- Blog post: share link ---------- */
+(() => {
+  const fb = document.querySelector('[data-share="facebook"]');
+  if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(location.href);
+})();
