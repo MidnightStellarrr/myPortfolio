@@ -3,12 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>How an AVL tree keeps my scheduler conflict-free — BuildByHannah</title>
 
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="icon" type="image/png" href="../img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/blog-post.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
 </head>
-<body>
+<body id="top" data-root="../">
     <div data-include="navbar"></div>
+    <div class="post-page">
+
+        <!-- top row -->
+        <header class="post-top">
+            <a class="post-top__back" href="../blog.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
+                Go back
+            </a>
+            <a class="post-top__blog" href="../blog.html">Blog</a>
+        </header>
+
+        <main class="post">
+
+            <!-- title + summary -->
+            <header class="post-head">
+                <h1 class="post-head__title">Planning StudyLink before writing a single line of code</h1>
+                <p class="post-head__sum">Before I wrote a single line of StudyLink's code, I wrote a document. Here's why that saved me from redoing my design again and again, and exactly what went into it.</p>
+            </header>
+
+            <!-- cover photo -->
+            <figure class="post-cover">
+                <img src="../img/blog/studyLinkPlanning.jpeg" alt="StudyLink planning documents and design references">
+            </figure>
+
+            <!-- layout: sidebar + article -->
+            <div class="post-layout">
+
+                <aside class="post-side" aria-label="About this post">
+                    <div class="post-author">
+                        <img class="post-author__img" src="../img/about_sec/id_profile.jpg" alt="Hannah Loreen">
+                        <p class="post-author__name"><span>Hannah</span> <span>Loreen</span></p>
+                    </div>
+
+                    <hr class="post-side__line">
+
+                    <dl class="post-info">
+                        <dt>Date</dt>
+                        <dd><time datetime="2026-12-31">Dec 31, 2026</time></dd>
+
+                        <dt>Read</dt>
+                        <dd>3 min</dd>
+
+                        <dt>Share</dt>
+                        <dd class="post-share">
+                            <a href="#" data-share="facebook" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/hannah_loreen_/" target="_blank" rel="noopener" aria-label="Hannah on Instagram"><i class="bi bi-instagram"></i></a>
+                        </dd>
+                    </dl>
+                </aside>
+
+                <article class="post-body">
+
+                    <p class="lead">I'm usually the backend person when my team plans a project. Personal projects are different, because there's no one else to do the design. My first attempt at StudyLink's frontend ended with me exhausted: I redid the code over and over because it never matched what I pictured in my head.</p>
+                    <p class="lead">What fixed it wasn't better code. It was planning first.</p>
+
+                    <h2>Why design didn't come easy</h2>
+                    <p>I come from an art background, so I assumed designing a website would be natural. It wasn't. Knowing art and designing a usable interface are different skills. I switched to UI/UX design and struggled at first, but over time I picked up the fundamentals.</p>
+                    <p>I'm not a professional, and I'm still a beginner. But the steps below turned what I imagined into something real.</p>
+
+                    <h2>Where StudyLink started</h2>
+                    <p>I began planning StudyLink during summer vacation as a portfolio project. The first idea wasn't strong enough, and it took a lot of thinking before I saw its potential. Once I did, I wrote a planning document before touching any code.</p>
+
+                    <h2>The five questions my document answers</h2>
+                    <ol>
+                        <li>Who are the target users?</li>
+                        <li>What are the features of the application?</li>
+                        <li>How do these features benefit the target users?</li>
+                        <li>What tech stack fits each feature?</li>
+                        <li>What does the flow look like for each interaction? (flowcharts)</li>
+                    </ol>
+                    <p>Answering these forced me to decide things early that I would otherwise have found out the hard way, halfway through building.</p>
+
+                    <h2>Planning the design</h2>
+                    <p>With the document finished, I moved on to design. I used Pinterest for inspiration and prepared four things:</p>
+                    <ol>
+                        <li>Fonts that match the brand's tone</li>
+                        <li>A color palette</li>
+                        <li>An illustration style, where it applies</li>
+                        <li>Similar websites, to study their tone</li>
+                    </ol>
+
+                    <h2>The result</h2>
+                    <p>With the document and the design references ready, plus the little Figma I already knew, the landing page design went smoothly. I wasn't stopping every few minutes to ask what should go where, because the answers were already written down.</p>
+
+                    <h2>What I'd tell other beginners</h2>
+                    <ul>
+                        <li><strong>Write the plan before you code.</strong> Redoing a design on paper costs minutes, and redoing it in code costs days.</li>
+                        <li><strong>Answer the five questions first.</strong> Knowing your users and features makes every design choice easier.</li>
+                        <li><strong>Collect references before you open Figma.</strong> Fonts, colors and example sites give you somewhere to start.</li>
+                        <li><strong>Being a beginner is fine.</strong> You only need the fundamentals to get something working.</li>
+                    </ul>
+
+                    <p>StudyLink is still in development, and this is the planning stage behind it. You can see the current prototype on the
+                        <a href="../studylink.html">StudyLink project page
+                            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M4 5H19V20" /></svg>
+                        </a>.</p>
+
+                </article>
+            </div>
+
+            <!-- end of post -->
+            <footer class="post-end">
+                <a href="../blog.html">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
+                    Back to all posts
+                </a>
+            </footer>
+        </main>
+    </div>
+    <div data-include="footer"></div>
+    <script src="../js/index.js"></script>
 </body>
 </html>
